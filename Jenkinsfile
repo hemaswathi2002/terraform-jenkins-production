@@ -128,19 +128,10 @@ pipeline {
                                 expression { env.TERRAFORM_APPLY == 'YES' }
                             }
                             steps {
-<<<<<<< HEAD
-                                dir('terraform_modules_jenkins/production') {
-                                    sh '''
-                                        terraform init
-                                        terraform validate
-                                        terraform plan -var-file=terraform.tfvars
-                                    '''
-=======
                                 dir('terraform_modules_jenkins/production') {  // Navigated to production directory
                                     sh 'terraform init'
                                     sh 'terraform validate'
                                     sh 'terraform plan -var-file=terraform.tfvars'
->>>>>>> development
                                 }
                             }
                         }
