@@ -96,8 +96,8 @@ pipeline {
                     environment {
                         PROD_AWS_ACCOUNT = "806100285827"
                         PRODEFAULTAMI = "ami-094f93d71c0c6d548"
-                        TERRAFORM_APPLY = "YES"
-                        TERRAFORM_DESTROY = "NO"
+                        TERRAFORM_APPLY = "NO"
+                        TERRAFORM_DESTROY = "YES"
                     }
 
                     when {
