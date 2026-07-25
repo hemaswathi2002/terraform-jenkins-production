@@ -30,15 +30,21 @@ pipeline {
                     stages {
 
                         stage('Clone Terraform Modules') {
-                            steps {
-                                deleteDir()
-                                sh 'pwd'
-                                sh 'rm -rf terraform_modules_jenkins'
-                                sh "git clone ${TERRAFORM_MODULE_REPO} terraform_modules_jenkins"
-                                sh 'ls -al terraform_modules_jenkins/development'
-                                sh 'find terraform_modules_jenkins/development -name "*.tf"'
-                            }
-                        }
+    steps {
+        deleteDir()
+
+        dir('terraform_modules_jenkins') {
+            git(
+                branch: 'master',
+                credentialsId: 'GitHubAccess',
+                url: 'git@github.com:hemaswathi2002/terraform_modules_jenkins.git'
+            )
+        }
+
+        sh 'ls -al terraform_modules_jenkins/production'
+        sh 'find terraform_modules_jenkins/production -name "*.tf"'
+    }
+}
 
                         stage('Terraform Init & Plan') {
                             when {
