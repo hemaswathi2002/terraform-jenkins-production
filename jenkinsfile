@@ -2,7 +2,7 @@ pipeline {
     agent none
     environment {
         PROJECT = "WELCOME TO Jenkins-Terraform Modules Pipeline"
-        TERRAFORM_MODULE_REPO = "https://github.com/hemaswathi2002/terraform_modules_jenkins.git"
+        TERRAFORM_MODULE_REPO = "https://github.com/hemaswathi2002/terraform-jenkins-production.git"
     }
     stages {
         stage('For Parallel Stages') {
