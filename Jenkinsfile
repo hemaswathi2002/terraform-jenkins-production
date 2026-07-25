@@ -12,7 +12,7 @@ pipeline {
                     environment {
                         DEV_AWS_ACCOUNT = "806100285827"
                         DEVDEFAULTAMI = "ami-094f93d71c0c6d548"
-                        TERRAFORM_APPLY = "YES" // Set to YES to trigger apply
+                        TERRAFORM_APPLY = "YES" // Set to YES to trigger applyyyyy
                         TERRAFORM_DESTROY = "NO" // Set to YES if you want to destroyyyyyyyyyy
                     }
                     when {
