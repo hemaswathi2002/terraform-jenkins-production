@@ -100,7 +100,7 @@ pipeline {
                                 }
                             }
                             steps {
-                                dir('terraform_modules_jenkins/production') {  // Navigate to production directory
+                                dir('terraform_modules_jenkins/production') {  // Navigated to production directory
                                     sh 'terraform init'
                                     sh 'terraform validate'
                                     sh 'terraform plan -var-file=terraform.tfvars'
