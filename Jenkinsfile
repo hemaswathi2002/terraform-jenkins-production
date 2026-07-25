@@ -19,8 +19,8 @@ pipeline {
                     environment {
                         DEV_AWS_ACCOUNT = "806100285827"
                         DEVDEFAULTAMI = "ami-094f93d71c0c6d548"
-                        TERRAFORM_APPLY = "YES"
-                        TERRAFORM_DESTROY = "NO"
+                        TERRAFORM_APPLY = "NO" // Set to YES to trigger applyyyyy
+                        TERRAFORM_DESTROY = "YES" // Set to YES if you want to destroyyyyyyyyyy
                     }
 
                     when {
@@ -128,12 +128,19 @@ pipeline {
                                 expression { env.TERRAFORM_APPLY == 'YES' }
                             }
                             steps {
+<<<<<<< HEAD
                                 dir('terraform_modules_jenkins/production') {
                                     sh '''
                                         terraform init
                                         terraform validate
                                         terraform plan -var-file=terraform.tfvars
                                     '''
+=======
+                                dir('terraform_modules_jenkins/production') {  // Navigated to production directory
+                                    sh 'terraform init'
+                                    sh 'terraform validate'
+                                    sh 'terraform plan -var-file=terraform.tfvars'
+>>>>>>> development
                                 }
                             }
                         }
