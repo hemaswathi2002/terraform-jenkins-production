@@ -12,8 +12,8 @@ pipeline {
                     environment {
                         DEV_AWS_ACCOUNT = "806100285827"
                         DEVDEFAULTAMI = "ami-094f93d71c0c6d548"
-                        TERRAFORM_APPLY = "NO" // Set to YES to trigger apply
-                        TERRAFORM_DESTROY = "YES" // Set to YES if you want to destroyyyyyyyyyyyyyyyyyyyyyyyyyyy
+                        TERRAFORM_APPLY = "YES" // Set to YES to trigger apply
+                        TERRAFORM_DESTROY = "NO" // Set to YES if you want to destroyyyyyyyyyyyyyy
                     }
                     when {
                         branch 'development'
@@ -22,11 +22,11 @@ pipeline {
                         stage('Clone Terraform Modules') {
                             steps {
                                 sh 'pwd'
-                                sh 'rm -rf terraform-modules'
+                                sh 'rm -rf terraform_modules_jenkins'
                                 sh 'ls -al'
-                                sh "git clone ${TERRAFORM_MODULE_REPO} terraform-modules"
-                                sh 'ls -al terraform-modules/development'
-                                sh 'find terraform-modules/development -name "*.tf"'
+                                sh "git clone ${TERRAFORM_MODULE_REPO} terraform_modules_jenkins"
+                                sh 'ls -al terraform_modules_jenkins/development'
+                                sh 'find terraform_modules_jenkins/development -name "*.tf"'
                             }
                         }
                         stage('Terraform Init & Plan') {
@@ -36,7 +36,7 @@ pipeline {
                                 }
                             }
                             steps {
-                                dir('terraform-modules/development') {  // Navigate to development directory
+                                dir('terraform_modules_jenkins/development') {  // Navigate to development directory
                                     sh 'terraform init'
                                     sh 'terraform validate'
                                     sh 'terraform plan -var-file=terraform.tfvars'
@@ -50,7 +50,7 @@ pipeline {
                                 }
                             }
                             steps {
-                                dir('terraform-modules/development') {
+                                dir('terraform_modules_jenkins/development') {
                                     sh 'terraform apply -var-file=terraform.tfvars --auto-approve'
                                 }
                             }
@@ -62,7 +62,7 @@ pipeline {
                                 }
                             }
                             steps {
-                                dir('terraform-modules/development') {
+                                dir('terraform_modules_jenkins/development') {
                                     sh 'terraform init'
                                     sh 'terraform validate'
                                     sh 'terraform destroy -var-file=terraform.tfvars --auto-approve'
@@ -88,9 +88,9 @@ pipeline {
                             steps {
                                 sh 'pwd'
                                 sh 'ls -al'
-                                sh "git clone ${TERRAFORM_MODULE_REPO} terraform-modules"
-                                sh 'ls -al terraform-modules/production'
-                                sh 'find terraform-modules/production -name "*.tf"'
+                                sh "git clone ${TERRAFORM_MODULE_REPO} terraform_modules_jenkins"
+                                sh 'ls -al terraform_modules_jenkins/production'
+                                sh 'find terraform_modules_jenkins/production -name "*.tf"'
                             }
                         }
                         stage('Terraform Init & Plan') {
@@ -100,7 +100,7 @@ pipeline {
                                 }
                             }
                             steps {
-                                dir('terraform-modules/production') {  // Navigate to production directory
+                                dir('terraform_modules_jenkins/production') {  // Navigate to production directory
                                     sh 'terraform init'
                                     sh 'terraform validate'
                                     sh 'terraform plan -var-file=terraform.tfvars'
@@ -114,7 +114,7 @@ pipeline {
                                 }
                             }
                             steps {
-                                dir('terraform-modules/production') {
+                                dir('terraform_modules_jenkins/production') {
                                     sh 'terraform apply -var-file=terraform.tfvars --auto-approve'
                                 }
                             }
@@ -126,7 +126,7 @@ pipeline {
                                 }
                             }
                             steps {
-                                dir('terraform-modules/production') {
+                                dir('terraform_modules_jenkins/production') {
                                     sh 'terraform destroy -var-file=terraform.tfvars --auto-approve'
                                 }
                             }
