@@ -30,42 +30,40 @@ pipeline {
                     stages {
 
                         stage('Clone Terraform Modules') {
-    steps {
-        deleteDir()
+                            steps {
+                                deleteDir()
 
-        dir('terraform_modules_jenkins') {
-            git(
-                branch: 'master',
-                credentialsId: 'GitHubAccess',
-                url: 'git@github.com:hemaswathi2002/terraform_modules_jenkins.git'
-            )
-        }
+                                dir('terraform_modules_jenkins') {
+                                    git(
+                                        branch: 'master',
+                                        credentialsId: 'GitHubAccess',
+                                        url: "${TERRAFORM_MODULE_REPO}"
+                                    )
+                                }
 
-        sh 'ls -al terraform_modules_jenkins/production'
-        sh 'find terraform_modules_jenkins/production -name "*.tf"'
-    }
-}
+                                sh 'ls -al terraform_modules_jenkins/development'
+                                sh 'find terraform_modules_jenkins/development -name "*.tf"'
+                            }
+                        }
 
                         stage('Terraform Init & Plan') {
                             when {
-                                expression {
-                                    env.TERRAFORM_APPLY == 'YES'
-                                }
+                                expression { env.TERRAFORM_APPLY == 'YES' }
                             }
                             steps {
                                 dir('terraform_modules_jenkins/development') {
-                                    sh 'terraform init'
-                                    sh 'terraform validate'
-                                    sh 'terraform plan -var-file=terraform.tfvars'
+                                    sh '''
+                                        terraform init
+                                        terraform validate
+                                        terraform plan -var-file=terraform.tfvars
+                                    '''
                                 }
                             }
                         }
 
                         stage('Terraform Apply') {
                             when {
-                                expression {
-                                    env.TERRAFORM_APPLY == 'YES'
-                                }
+                                expression { env.TERRAFORM_APPLY == 'YES' }
                             }
                             steps {
                                 dir('terraform_modules_jenkins/development') {
@@ -76,15 +74,15 @@ pipeline {
 
                         stage('Terraform Destroy') {
                             when {
-                                expression {
-                                    env.TERRAFORM_DESTROY == 'YES'
-                                }
+                                expression { env.TERRAFORM_DESTROY == 'YES' }
                             }
                             steps {
                                 dir('terraform_modules_jenkins/development') {
-                                    sh 'terraform init'
-                                    sh 'terraform validate'
-                                    sh 'terraform destroy -var-file=terraform.tfvars --auto-approve'
+                                    sh '''
+                                        terraform init
+                                        terraform validate
+                                        terraform destroy -var-file=terraform.tfvars --auto-approve
+                                    '''
                                 }
                             }
                         }
@@ -111,9 +109,15 @@ pipeline {
                         stage('Clone Terraform Modules') {
                             steps {
                                 deleteDir()
-                                sh 'pwd'
-                                sh 'rm -rf terraform_modules_jenkins'
-                                sh "git clone ${TERRAFORM_MODULE_REPO} terraform_modules_jenkins"
+
+                                dir('terraform_modules_jenkins') {
+                                    git(
+                                        branch: 'master',
+                                        credentialsId: 'GitHubAccess',
+                                        url: "${TERRAFORM_MODULE_REPO}"
+                                    )
+                                }
+
                                 sh 'ls -al terraform_modules_jenkins/production'
                                 sh 'find terraform_modules_jenkins/production -name "*.tf"'
                             }
@@ -121,24 +125,22 @@ pipeline {
 
                         stage('Terraform Init & Plan') {
                             when {
-                                expression {
-                                    env.TERRAFORM_APPLY == 'YES'
-                                }
+                                expression { env.TERRAFORM_APPLY == 'YES' }
                             }
                             steps {
                                 dir('terraform_modules_jenkins/production') {
-                                    sh 'terraform init'
-                                    sh 'terraform validate'
-                                    sh 'terraform plan -var-file=terraform.tfvars'
+                                    sh '''
+                                        terraform init
+                                        terraform validate
+                                        terraform plan -var-file=terraform.tfvars
+                                    '''
                                 }
                             }
                         }
 
                         stage('Terraform Apply') {
                             when {
-                                expression {
-                                    env.TERRAFORM_APPLY == 'YES'
-                                }
+                                expression { env.TERRAFORM_APPLY == 'YES' }
                             }
                             steps {
                                 dir('terraform_modules_jenkins/production') {
@@ -149,15 +151,15 @@ pipeline {
 
                         stage('Terraform Destroy') {
                             when {
-                                expression {
-                                    env.TERRAFORM_DESTROY == 'YES'
-                                }
+                                expression { env.TERRAFORM_DESTROY == 'YES' }
                             }
                             steps {
                                 dir('terraform_modules_jenkins/production') {
-                                    sh 'terraform init'
-                                    sh 'terraform validate'
-                                    sh 'terraform destroy -var-file=terraform.tfvars --auto-approve'
+                                    sh '''
+                                        terraform init
+                                        terraform validate
+                                        terraform destroy -var-file=terraform.tfvars --auto-approve
+                                    '''
                                 }
                             }
                         }
@@ -168,23 +170,16 @@ pipeline {
     }
 
     post {
-
         success {
             echo "Pipeline Successful"
-            // Uncomment after configuring Slack
-            // slackSend(color: 'good', message: "Pipeline Successful: ${env.JOB_NAME} #${env.BUILD_NUMBER}\n${env.BUILD_URL}")
         }
 
         failure {
             echo "Pipeline Failed"
-            // Uncomment after configuring Slack
-            // slackSend(color: 'danger', message: "Pipeline Failed: ${env.JOB_NAME} #${env.BUILD_NUMBER}\n${env.BUILD_URL}")
         }
 
         aborted {
             echo "Pipeline Aborted"
-            // Uncomment after configuring Slack
-            // slackSend(color: 'warning', message: "Pipeline Aborted: ${env.JOB_NAME} #${env.BUILD_NUMBER}\n${env.BUILD_URL}")
         }
 
         always {
